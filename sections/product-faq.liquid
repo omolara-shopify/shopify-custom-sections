@@ -1,0 +1,50 @@
+{% schema %}
+{
+  "name": "Product FAQ",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product FAQ"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="faq-section">
+  {% for block in section.blocks %}
+    <div class="faq-item">
+      <h3>{{ block.settings.question }}</h3>
+      <p>{{ block.settings.answer }}</p>
+    </div>
+  {% endfor %}
+</div>
+
+<style>
+.faq-section {
+  margin: 40px 0;
+}
+.faq-item {
+  margin-bottom: 20px;
+}
+.faq-item h3 {
+  cursor: pointer;
+}
+</style>
